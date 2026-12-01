@@ -1,0 +1,580 @@
+/* ==========================================================================
+   APPLE DESIGN & EMIL KOWALSKI DESIGN ENGINEERING LAYER
+   2 SOLUTIONS S.A.S. — Fluid Interfaces, Optical Typography & Tactile Motion
+   ========================================================================== */
+
+:root {
+  /* Custom Emil Kowalski Easing Curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Apple Translucent Materials */
+  --glass-chrome: rgba(5, 13, 26, 0.72);
+  --glass-surface: rgba(13, 25, 44, 0.68);
+  --glass-elevated: rgba(18, 34, 60, 0.78);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --specular-border: rgba(255, 255, 255, 0.1);
+  --specular-border-hover: rgba(255, 255, 255, 0.22);
+}
+
+/* 1. OPTICAL TYPOGRAPHY (WWDC 2020) */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.hero-title {
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  font-optical-sizing: auto;
+}
+
+.section-heading {
+  letter-spacing: -0.028em;
+  line-height: 1.12;
+  font-optical-sizing: auto;
+}
+
+.section-badge {
+  letter-spacing: 0.08em;
+}
+
+.cart-count-badge,
+.crm-stat-val,
+.qty-input-small,
+#crmCompanyPageInfo {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. APPLE TRANSLUCENT CHROME & SCROLL DEPTH */
+.navbar {
+  background: var(--glass-chrome);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: background 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+}
+
+.navbar.scrolled {
+  background: rgba(5, 13, 26, 0.86);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* 3. ZERO-LATENCY TACTILE PRESS FEEDBACK (:active scale) */
+.btn,
+.btn-orange,
+.btn-steel,
+.btn-whatsapp,
+.btn-add-quote,
+.btn-style-choice,
+.btn-side-choice,
+.store-filter-btn,
+.btn-oauth-provider,
+.btn-login-nav,
+.btn-staff-panel,
+.admin-nav-item {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms var(--ease-out),
+    color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active,
+.btn-orange:active,
+.btn-steel:active,
+.btn-whatsapp:active,
+.btn-add-quote:active,
+.btn-style-choice:active,
+.btn-side-choice:active,
+.store-filter-btn:active,
+.btn-oauth-provider:active,
+.btn-login-nav:active,
+.btn-staff-panel:active,
+.admin-nav-item:active {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+/* 4. SPECULAR GLASS SURFACES & HAIRLINE BORDERS */
+.single-catalog-feature,
+.auth-prominent-section,
+.simulator-box,
+.product-card,
+.policy-card {
+  background: var(--glass-surface);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--specular-border);
+  box-shadow: var(--specular-top), 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+  transition:
+    transform 260ms var(--ease-out),
+    border-color 220ms ease,
+    box-shadow 260ms var(--ease-out);
+}
+
+.product-card:hover,
+.policy-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--specular-border-hover);
+  box-shadow: var(--specular-top), 0 28px 55px -15px rgba(0, 0, 0, 0.78);
+}
+
+.product-img-box img,
+.catalog-cover-large img {
+  transition: transform 420ms var(--ease-out);
+}
+
+.product-card:hover .product-img-box img,
+.catalog-cover-large:hover img {
+  transform: scale(1.03);
+}
+
+/* 5. HERO LOGO 3D SPRING STAGE */
+.hero-logo-box {
+  background: var(--glass-elevated);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--specular-top), 0 30px 60px -15px rgba(0, 0, 0, 0.8);
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* 6. DYNAMIC ISLAND STYLE FLOATING QUOTE PILL */
+.floating-quote-btn {
+  background: rgba(243, 112, 33, 0.92);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 30px -6px rgba(243, 112, 33, 0.6);
+  transition:
+    max-width 360ms var(--ease-drawer),
+    padding 360ms var(--ease-drawer),
+    transform 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+
+.floating-quote-btn .quote-btn-text {
+  transition:
+    opacity 220ms var(--ease-out),
+    max-width 320ms var(--ease-drawer),
+    margin-left 220ms var(--ease-out);
+}
+
+.floating-quote-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.floating-quote-btn:active {
+  transform: scale(0.96);
+  transition-duration: 90ms;
+}
+
+/* 7. INTERRUPTIBLE MODALS & IOS-STYLE CART DRAWER (Never scale(0)) */
+.cart-modal {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 280ms var(--ease-out), visibility 280ms var(--ease-out);
+}
+
+.cart-drawer {
+  background: rgba(8, 17, 33, 0.92);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  overscroll-behavior: contain;
+  transition: transform 380ms var(--ease-drawer);
+}
+
+.login-modal-card,
+.admin-window {
+  background: rgba(10, 20, 38, 0.92);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--specular-top), 0 35px 80px -15px rgba(0, 0, 0, 0.85);
+  overscroll-behavior: contain;
+  transform-origin: center;
+  animation: modalEnter 260ms var(--ease-out) both;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 8. SONNER-STYLE TOAST STACK */
+.apple-toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2500;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.apple-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.72rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(15, 28, 50, 0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--specular-top), 0 14px 35px rgba(0, 0, 0, 0.55);
+  color: #f8fafc;
+  font-size: 0.86rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition: transform 320ms var(--ease-out), opacity 240ms var(--ease-out);
+}
+
+.apple-toast.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.apple-toast.leaving {
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+}
+
+.apple-toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #25d366;
+  flex-shrink: 0;
+}
+
+/* 9. REDUCED MOTION & REDUCED TRANSPARENCY ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .product-card:hover,
+  .policy-card:hover,
+  .floating-quote-btn:hover {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .navbar,
+  .single-catalog-feature,
+  .auth-prominent-section,
+  .simulator-box,
+  .product-card,
+  .policy-card,
+  .cart-drawer,
+  .login-modal-card,
+  .admin-window,
+  .apple-toast {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #0a1426 !important;
+  }
+}
+
+/* ==========================================================================
+   10. THEME SWITCHER BUTTON & APPLE LIGHT MODE ([data-theme="light"])
+   ========================================================================== */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.96);
+}
+
+.theme-toggle-btn i {
+  color: #facc15;
+  font-size: 0.92rem;
+}
+
+/* Transición suave al alternar tema (Apple rule: no abrupt brightness jump) */
+body.theme-transitioning,
+body.theme-transitioning .navbar,
+body.theme-transitioning .single-catalog-feature,
+body.theme-transitioning .auth-prominent-section,
+body.theme-transitioning .simulator-box,
+body.theme-transitioning .product-card,
+body.theme-transitioning .policy-card,
+body.theme-transitioning .hero-logo-box,
+body.theme-transitioning .footer {
+  transition:
+    background-color 320ms var(--ease-out),
+    background 320ms var(--ease-out),
+    color 240ms var(--ease-out),
+    border-color 240ms var(--ease-out) !important;
+}
+
+html[data-theme="light"] body {
+  background-color: #f5f5f7 !important;
+  color: #1d1d1f;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(0, 90, 156, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 88% 30%, rgba(243, 112, 33, 0.07) 0%, transparent 42%),
+    radial-gradient(circle at 50% 85%, rgba(148, 163, 184, 0.12) 0%, transparent 50%);
+}
+
+html[data-theme="light"] .store-section {
+  background: radial-gradient(circle at 50% 10%, rgba(0, 90, 156, 0.06) 0%, #f5f5f7 85%) !important;
+}
+
+html[data-theme="light"] .canvas-mockup-stage {
+  background: radial-gradient(circle, #ffffff 0%, #e2e8f0 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .navbar {
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+html[data-theme="light"] .navbar.scrolled {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12), 0 1px 0 rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .brand-title,
+html[data-theme="light"] .nav-link,
+html[data-theme="light"] .hero-title,
+html[data-theme="light"] .section-heading,
+html[data-theme="light"] .product-name,
+html[data-theme="light"] .policy-title,
+html[data-theme="light"] .sim-controls-title,
+html[data-theme="light"] .footer-h4 {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .brand-slogan,
+html[data-theme="light"] .hero-desc,
+html[data-theme="light"] .section-text,
+html[data-theme="light"] .product-desc,
+html[data-theme="light"] .policy-desc,
+html[data-theme="light"] .sim-controls-desc,
+html[data-theme="light"] .footer-p,
+html[data-theme="light"] .footer-links a,
+html[data-theme="light"] .footer-links li,
+html[data-theme="light"] .footer-bar {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .nav-link:hover {
+  color: var(--orange-dark) !important;
+}
+
+html[data-theme="light"] .metallic-text-silver {
+  background: linear-gradient(135deg, #002b4d 0%, #005a9c 50%, #1e293b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+html[data-theme="light"] .theme-toggle-btn {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .theme-toggle-btn:hover {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .theme-toggle-btn i {
+  color: #005a9c;
+}
+
+html[data-theme="light"] .btn-steel,
+html[data-theme="light"] .btn-login-nav,
+html[data-theme="light"] .store-filter-btn {
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .btn-steel:hover,
+html[data-theme="light"] .btn-login-nav:hover,
+html[data-theme="light"] .store-filter-btn:hover {
+  background: rgba(15, 23, 42, 0.11);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .store-filter-btn.active {
+  background: var(--orange-gradient);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+html[data-theme="light"] .single-catalog-feature,
+html[data-theme="light"] .auth-prominent-section,
+html[data-theme="light"] .simulator-box,
+html[data-theme="light"] .product-card,
+html[data-theme="light"] .policy-card,
+html[data-theme="light"] .hero-logo-box {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 36px -12px rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .product-card:hover,
+html[data-theme="light"] .policy-card:hover {
+  border-color: rgba(0, 90, 156, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 22px 44px -12px rgba(15, 23, 42, 0.16);
+}
+
+html[data-theme="light"] .single-catalog-feature h3,
+html[data-theme="light"] .single-catalog-feature li,
+html[data-theme="light"] .auth-prominent-section h3,
+html[data-theme="light"] .auth-prominent-section h4,
+html[data-theme="light"] .auth-benefits-list li,
+html[data-theme="light"] .hero-logo-footer,
+html[data-theme="light"] .sim-label,
+html[data-theme="light"] .qty-label {
+  color: #1e293b !important;
+}
+
+html[data-theme="light"] .single-catalog-feature p,
+html[data-theme="light"] .auth-prominent-section p,
+html[data-theme="light"] .b2b-specs {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .auth-box-form {
+  background: rgba(248, 250, 252, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .btn-oauth-provider {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .btn-oauth-provider:hover {
+  background: #f8fafc;
+  border-color: rgba(0, 90, 156, 0.35);
+}
+
+html[data-theme="light"] .sim-input,
+html[data-theme="light"] .sim-select,
+html[data-theme="light"] .qty-input-small {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+}
+
+html[data-theme="light"] .btn-style-choice,
+html[data-theme="light"] .btn-side-choice {
+  background: #f8fafc;
+  color: #334155;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .btn-style-choice.active,
+html[data-theme="light"] .btn-side-choice.active {
+  background: rgba(243, 112, 33, 0.12);
+  color: #c2410c;
+  border-color: var(--orange-brand);
+}
+
+html[data-theme="light"] .store-notice-banner {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: #1e293b;
+}
+
+html[data-theme="light"] .store-notice-banner span {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .product-pricing.b2b-quote-only {
+  background: #f8fafc;
+  border-color: rgba(243, 112, 33, 0.35);
+}
+
+html[data-theme="light"] .sim-specs-card {
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .sim-specs-info h4 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .sim-specs-info p {
+  color: #475569;
+}
+
+html[data-theme="light"] section[style*="rgba(10, 19, 34"] {
+  background: rgba(226, 232, 240, 0.45) !important;
+}
+
+html[data-theme="light"] .footer {
+  background: #e2e8f0;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .cart-drawer,
+html[data-theme="light"] .login-modal-card {
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .cart-header h3,
+html[data-theme="light"] .btn-close-cart {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .apple-toast {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.16);
+}
+

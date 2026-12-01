@@ -100,6 +100,87 @@ const STORE_PRODUCTS = [
     img: 'assets/catalogo_samples/cover_servicios.jpg',
     min: 10,
     specs: 'Mínimo: 10 unidades | Acrílico / MDF / Acero | Medidas a solicitud'
+  },
+  {
+    id: 'prod_sets_ejecutivos',
+    name: 'Sets de Lujo & Línea Ejecutiva Corporativa',
+    category: 'promocionales',
+    desc: 'Estuches de regalo empresarial con libreta, bolígrafo metálico y accesorios de alta gama personalizados.',
+    img: 'assets/catalogo_samples/promo26_sets.jpg',
+    min: 15,
+    specs: 'Mínimo: 15 sets | Estuche de lujo | Grabado láser o tampografía'
+  },
+  {
+    id: 'prod_uniformes_textil',
+    name: 'Uniformes, Gorras & Textil Personalizado',
+    category: 'servicios',
+    desc: 'Dotación empresarial completa: camisetas polo, camisas tipo Oxford, chalecos y gorras con bordado o estampado DTF.',
+    img: 'assets/catalogo_samples/promo26_textil.jpg',
+    min: 20,
+    specs: 'Mínimo: 20 unidades | Bordado / DTF Textil | Tallas variadas'
+  },
+  {
+    id: 'prod_litografia_papeleria',
+    name: 'Calendarios, Tacos de Memos & Bolsas de Papel',
+    category: 'papeleria',
+    desc: 'Litografía y papelería corporativa personalizada: calendarios de escritorio, tacos de notas y bolsas ecológicas en papel.',
+    img: 'assets/catalogo_samples/promo26_papeleria.jpg',
+    min: 100,
+    specs: 'Mínimo: 100 unidades | Impresión full color | Acabado mate o brillante'
+  },
+  {
+    id: 'prod_llaveros_promo',
+    name: 'Llaveros Corporativos Metálicos & Acrílicos',
+    category: 'promocionales',
+    desc: 'Llaveros publicitarios resistentes con marcación láser o resina full color para campañas masivas y eventos.',
+    img: 'assets/catalogo_samples/promo26_llaveros.jpg',
+    min: 50,
+    specs: 'Mínimo: 50 unidades | Grabado láser / Gota de resina'
+  },
+  {
+    id: 'prod_cristales_emblema',
+    name: 'Cristales, Trofeos Emblema & Reconocimientos',
+    category: 'papeleria',
+    desc: 'Placas y trofeos en cristal tallado de alta transparencia para premiaciones, aniversarios y eventos institucionales.',
+    img: 'assets/catalogo_samples/promo26_cristales.jpg',
+    min: 5,
+    specs: 'Mínimo: 5 unidades | Grabado láser 3D / Sandblasting | Caja de presentación'
+  },
+  {
+    id: 'prod_exhibidores_expo',
+    name: 'Exhibidores Expo Visual, Stand Promotion & Backing',
+    category: 'exhibidores',
+    desc: 'Módulos Stand Promotion, Pop Man tipo Araña, Valla Go y Backing 240cm para ferias, activaciones BTL y puntos de venta.',
+    img: 'assets/catalogo_samples/promo26_exhibidores.jpg',
+    min: 1,
+    specs: 'Desde 1 unidad | Estructura liviana portátil | Impresión gran formato'
+  },
+  {
+    id: 'prod_gadgets_pulso',
+    name: 'Promo & Gadgets: Pulso Sport & Mouse Pads',
+    category: 'papeleria',
+    desc: 'Artículos de merchandising útil: manillas deportivas, mouse pads rectangulares/circulares y accesorios de escritorio.',
+    img: 'assets/catalogo_samples/promo26_gadgets.jpg',
+    min: 50,
+    specs: 'Mínimo: 50 unidades | Sublimación full color | Alta durabilidad'
+  },
+  {
+    id: 'prod_banderas_publicitarias',
+    name: 'Banderas Publicitarias Tipo P, Tipo D & Antifluido',
+    category: 'exhibidores',
+    desc: 'Banderas publicitarias con mástil en fibra, base metálica o estaca y tela antifluido resistente a exteriores.',
+    img: 'assets/catalogo_samples/promo26_banderas.jpg',
+    min: 2,
+    specs: 'Mínimo: 2 unidades | Tela antifluido | Impresión sublimada 1 o 2 caras'
+  },
+  {
+    id: 'prod_avisos_exterior',
+    name: 'Publicidad Exterior: Avisos, Letreros & Señalética',
+    category: 'exhibidores',
+    desc: 'Fabricación e instalación de avisos luminosos, letreros en acrílico/aluminio y soluciones visuales corporativas.',
+    img: 'assets/catalogo_samples/promo26_exterior.jpg',
+    min: 1,
+    specs: 'A medida | Acrílico / Alucobond / LED | Cotización según dimensiones'
   }
 ];
 
